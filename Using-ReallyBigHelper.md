@@ -21,6 +21,8 @@ The `Mountain` property should be a `Mountain` object just like in a map's yaml 
 - `Chapters: nodeList`  
 The `Chapters` property should be a list of nodes. If the `Chapters` property is specified and has more than 1 child, selecting this node's tab will, instead of taking the player into the level, change the menu to show all of the specified child nodes. It will act like a folder of tabs. If you have `Chapters` specified, you should not have an `id` property.
 
+All of the properties are optional, except `id` and `Chapters`. (you need one or the other)
+
 ## The actual file
 To write a `reallybig.meta` file, the root object should be a node. This node will not represent a chapter tab however, so you don't need properties like `text` or `icon`. Instead, the only properties that matter will be `Chapters` and `Mountain` (if you want it). Every node inside this root node's `Chapters` will be the tabs you see when you select "CLIMB" on your level.
 
