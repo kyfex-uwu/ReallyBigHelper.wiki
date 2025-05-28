@@ -97,16 +97,10 @@ will show the berries from the starting checkpoint, the third checkpoint, and th
   - Otherwise, the icon will be "checkpoint".
 - If `tab` is not specified, it will default to "chevron", the vanilla value.
 - If `iconColor` and/or `tabColor` are not specified, they will figure themselves out according to the following rules:
-```mermaid
-flowchart TD
-    A{"Is tabColor specified?"} -- Yes --> B{"Is iconColor specified?"}
-    A -- No --> n1{"Is iconColor specified?"}
-    B -- Yes --> n2["Done"]
-    B -- No --> n3["Set iconColor to a darker shade of tabColor"]
-    n1 -- Yes --> n4["Set tabColor to a lighter shade of iconColor"]
-    n1 -- No  --> n5["Set to defaults based on the icon, see below"]
-```
-- If neither `iconColor` or `tabColor` are specified, they will default to these colors:  
+  - If both `iconColor` and `tabColor` are specified, keep those colors
+  - If `iconColor` is specified but `tabColor` isn't, set `tabColor` to a lighter shade of `iconColor`
+  - If `tabColor` is specified but `iconColor` isn't, set `iconColor` to a darker shade of `tabColor`
+  - If neither `iconColor` or `tabColor` are specified, they will default to these colors:  
 
 |icon|iconColor|tabColor|preview|
 |-|-|-|-|
