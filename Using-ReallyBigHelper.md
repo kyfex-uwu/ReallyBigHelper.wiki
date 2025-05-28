@@ -106,13 +106,13 @@ flowchart TD
 ```
 - If neither `iconColor` or `tabColor` are specified, they will default to these colors:  
 
-|icon|iconColor|tabColor|shade|
+|icon|iconColor|tabColor|preview|
 |-|-|-|-|
-|checkpoint|172B48|3C6180|blue|
-|startpoint|432007|EABE26|gold|
-|checkpoints|311748|6F3C80|purple|
-|circle|2A5312|72975C|green|
-|heart|8F226D|E483B4|pink|
-|berry|5C151A|DA6178|red|
+|checkpoint|172B48|3C6180|![](https://singlecolorimage.com/get/172B48/16x16)![](https://singlecolorimage.com/get/3C6180/16x16)|
+|startpoint|432007|EABE26|![](https://singlecolorimage.com/get/432007/16x16)![](https://singlecolorimage.com/get/EABE26/16x16)|
+|checkpoints|311748|6F3C80|![](https://singlecolorimage.com/get/311748/16x16)![](https://singlecolorimage.com/get/6F3C80/16x16)|
+|circle|2A5312|72975C|![](https://singlecolorimage.com/get/2A5312/16x16)![](https://singlecolorimage.com/get/72975C/16x16)|
+|heart|8F226D|E483B4|![](https://singlecolorimage.com/get/8F226D/16x16)![](https://singlecolorimage.com/get/E483B4/16x16)|
+|berry|5C151A|DA6178|![](https://singlecolorimage.com/get/5C151A/16x16)![](https://singlecolorimage.com/get/DA6178/16x16)|
 - If the current node does not have a `Mountain` given but any of its ancestors do, it will use that `Mountain`. 
 - If the map's yaml file specifies a custom mountain, that mountain will be kept for display here. However, specifying custom mountains in a `reallybig.meta` file isn't supported.
