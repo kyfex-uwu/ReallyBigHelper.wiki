@@ -1,1 +1,118 @@
-Welcome to the ReallyBigHelper wiki!
+## Specifications
+
+To have your map use a custom chapter page, start by creating a file `mapname.reallybig.meta` in the same directory as your map called `mapname`. This file will be a yaml file, containing a structure with a bunch of things I'll call "nodes" (It makes things easier to explain later.) These nodes represent the tabs on the checkpoint select screen, and they can have the following properties:
+
+- `id: number` EX: `id: 1` or `id: 4`  
+The `id` property tells Celeste which checkpoint to load into when it's selected, starting with the starting checkpoint being `id: 0`. Do not include this if it has `Chapters` (see below)
+- `text: string` EX: `text: checkpointName` or `text: myStringIdentifier`  
+The `text` property serves as the translation key in a couple places. Keep this in mind when you see `text` mentioned down below. If you want this node to have a proper translation (instead of {ReallyBigHelper_something_something}) or a checkpoint preview photo, you want this.
+- `icon: string` EX: `icon: startpoint` or `icon: YourName/YourMap/customIcon`  
+The `icon` property specifies the specific icon to show on this node's tab. There's a list of built in ones you can use: "checkpoint", "checkpoints", "circle", "heart", "berry", and "empty". If you want to add your own icon, place a file in `Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons`.
+- `tab: string` EX: `tab: chevron` or `icon: YourName/YourMap/customTab`  
+The `tab` property specifies the specific texture to show for this node's tab. There's a list of built in ones you can use: "chevron", "diamond", "flat", and "round". If you want to add your own icon, place a file in `Graphics/Atlases/Gui/areaselect/ReallyBigHelper/tabs`.
+- `iconColor: hexColor` EX: `iconColor: ff0000` or `iconColor: 5AE6A4`  
+The `iconColor` property specifies the color of this node's tab. Make sure your value is a color in hex code, without a leading "#" or "0x" or anything else. If you're using a custom tab that is already colored, you probably want to set this to `ffffff` to make sure it isn't tinted.
+- `tabColor: hexColor` EX: `tabColor: ff8888` or `tabColor: BDF2D9`  
+The `iconColor` property specifies the color of this node's icon. Make sure your value is a color in hex code, without a leading "#" or "0x" or anything else. If you're using a custom icon that is already colored, you probably want to set this to `ffffff` to make sure it isn't tinted.
+- `displayType: option` EX: `displayType: info` or `displayType: preview`  
+The `displayType` property tells Celeste what to render when this node's tab is selected. There are 3 options: "info", "preview", and "none". If "info" is given, Celeste will show the berries collected in that chapter (or group of chapters if Chapters is specified on this node) and the heart icon, if the heart was collected. If "preview" is given, Celeste will show a checkpoint preview photo. This photo should be located at `Graphics/Atlases/Checkpoints/ReallyBigHelper/YourName/YourMod/{text}.png`, where `{text}` should be the `text` property of this node. If "none" is selected, nothing will be shown.
+- `Mountain: mountainData`  
+The `Mountain` property should be a `Mountain` object just like in a map's yaml file. [You can see the reference for that here.](https://github.com/EverestAPI/Resources/wiki/Overworld-Customisation) Note that the `Idle` property will not be used, and instead when the node's tab is selected, the Mountain's Select position will be used. (also i think there's some funkiness with the Cursor property rn)
+- `Chapters: nodeList`  
+The `Chapters` property should be a list of nodes. If the `Chapters` property is specified and has more than 1 child, selecting this node's tab will, instead of taking the player into the level, change the menu to show all of the specified child nodes. It will act like a folder of tabs. If you have `Chapters` specified, you should not have an `id` property.
+
+## The actual file
+To write a `reallybig.meta` file, the root object should be a node. This node will not represent a chapter tab however, so you don't need properties like `text` or `icon`. Instead, the only properties that matter will be `Chapters` and `Mountain` (if you want it). Every node inside this root node's `Chapters` will be the tabs you see when you select "CLIMB" on your level.
+
+Example file:
+```yaml
+Mountain:
+    Select:
+        Position: [ -1.390, 0.784, 7.593 ]
+        Target: [ -0.052, 0.545, 6.125 ]
+    Zoom:
+        Position: [ -1.104, 0.661, 7.292 ]
+        Target: [ -0.324, 0.565, 5.452 ]
+    Cursor: [ -0.880595, 0.8781773, 6.77277 ]
+    State: 0
+Chapters:
+  - id: 1
+    text: flashback
+    displayType: info
+  - id: 0
+    text: startingChapter
+    icon: berry
+    displayType: preview
+  - text: checkpointGroup
+    tab: diamond
+    displayType: preview
+    Chapters:
+      - id: 2
+        text: lastChapter
+        icon: circle
+      - id: 3
+        text: epilogue
+        icon: heart
+        Mountain:
+            Select:
+                Position: [ -14.479, 10.349, 19.110 ]
+                Target: [ -12.877, 10.058, 17.949 ]
+            Zoom:
+                Position: [ -7.022, 8.125, 18.850 ]
+                Target: [ -6.295, 7.898, 17.000 ]
+            Cursor: [ 0.001, 0, 0 ]
+            State: 0
+            Rotate: true
+            BackgroundMusicParams:
+                moon: 1
+```
+Example dialog file:
+```
+ReallyBigHelper_MyName_MyMap_startingChapter = START
+ReallyBigHelper_MyName_MyMap_flashback = Flashback
+ReallyBigHelper_MyName_MyMap_checkpointGroup = Present Day
+ReallyBigHelper_MyName_MyMap_lastChapter = Confrontation
+ReallyBigHelper_MyName_MyMap_epilogue=Epilogue
+```
+For this example map, there would also be preview images "startingChapter.png" and "checkpointGroup.png" inside `Graphics/Atlases/Checkpoints/ReallyBigHelper/MyName/MyMap`.
+
+## Additional notes
+- Checkpoint title translations will have the form `ReallyBigHelper_YourName_YourMap_{text} = something` where `{text}` is your node's `text` property.
+- If `displayType` is not specified, it defaults to "none".
+- When calculating the berries to show, (either as a berry count on the "info" display type or as a list of berries on the "preview" display type) Celeste will find all the subnodes recursively that take the user to a specific checkpoint (if their `id` is set to a valid checkpoint index) and use those berries in order. For example:  
+```yaml
+text: chapterGroup
+Chapters:
+  - id: 0
+  - Chapters:
+    - id: 2
+    - id: 0
+```
+will show the berries from the starting checkpoint, the third checkpoint, and the starting checkpoint again.
+- If `icon` is not specified, it will figure itself out according to the following rules:
+  - If it has any children in its `Chapters` property, the icon will be "checkpoints".
+  - If it has `id: 0`, the icon will be "startpoint".
+  - Otherwise, the icon will be "checkpoint".
+- If `tab` is not specified, it will default to "chevron", the vanilla value.
+- If `iconColor` and/or `tabColor` are not specified, they will figure themselves out according to the following rules:
+```mermaid
+flowchart TD
+    A{"Is tabColor specified?"} -- Yes --> B{"Is iconColor specified?"}
+    A -- No --> n1{"Is iconColor specified?"}
+    B -- Yes --> n2["Done"]
+    B -- No --> n3["Set iconColor to a darker shade of tabColor"]
+    n1 -- Yes --> n4["Set tabColor to a lighter shade of iconColor"]
+    n1 -- No  --> n5["Set to defaults based on the icon, see below"]
+```
+- If neither `iconColor` or `tabColor` are specified, they will default to these colors:  
+
+|icon|iconColor|tabColor|shade|
+|-|-|-|-|
+|checkpoint|172B48|3C6180|blue|
+|startpoint|432007|EABE26|gold|
+|checkpoints|311748|6F3C80|purple|
+|circle|2A5312|72975C|green|
+|heart|8F226D|E483B4|pink|
+|berry|5C151A|DA6178|red|
+- If the current node does not have a `Mountain` given but any of its ancestors do, it will use that `Mountain`. 
+- If the map's yaml file specifies a custom mountain, that mountain will be kept for display here. However, specifying custom mountains in a `reallybig.meta` file isn't supported.
