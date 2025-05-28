@@ -97,7 +97,6 @@ will show the berries from the starting checkpoint, the third checkpoint, and th
   - Otherwise, the icon will be "checkpoint".
 - If `tab` is not specified, it will default to "chevron", the vanilla value.
 - If `iconColor` and/or `tabColor` are not specified, they will figure themselves out according to the following rules:
-  - If both `iconColor` and `tabColor` are specified, keep those colors
   - If `iconColor` is specified but `tabColor` isn't, set `tabColor` to a lighter shade of `iconColor`
   - If `tabColor` is specified but `iconColor` isn't, set `iconColor` to a darker shade of `tabColor`
   - If neither `iconColor` or `tabColor` are specified, they will default to these colors:  
