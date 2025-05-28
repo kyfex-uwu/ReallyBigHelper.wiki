@@ -99,7 +99,7 @@ will show the berries from the starting checkpoint, the third checkpoint, and th
 - If `iconColor` and/or `tabColor` are not specified, they will figure themselves out according to the following rules:
   - If `iconColor` is specified but `tabColor` isn't, set `tabColor` to a lighter shade of `iconColor`
   - If `tabColor` is specified but `iconColor` isn't, set `iconColor` to a darker shade of `tabColor`
-  - If neither `iconColor` or `tabColor` are specified, they will default to these colors:  
+  - If neither `iconColor` or `tabColor` are specified, they will default to these colors based on the given `icon`:  
 
 |icon|iconColor|tabColor|preview|
 |-|-|-|-|
@@ -109,5 +109,6 @@ will show the berries from the starting checkpoint, the third checkpoint, and th
 |circle|2A5312|72975C|![](https://singlecolorimage.com/get/2A5312/16x16)![](https://singlecolorimage.com/get/72975C/16x16)|
 |heart|8F226D|E483B4|![](https://singlecolorimage.com/get/8F226D/16x16)![](https://singlecolorimage.com/get/E483B4/16x16)|
 |berry|5C151A|DA6178|![](https://singlecolorimage.com/get/5C151A/16x16)![](https://singlecolorimage.com/get/DA6178/16x16)|
+|{other}|FFFFFF|3C6180|![](https://singlecolorimage.com/get/FFFFFF/16x16)![](https://singlecolorimage.com/get/3C6180/16x16)|
 - If the current node does not have a `Mountain` given but any of its ancestors do, it will use that `Mountain`. 
 - If the map's yaml file specifies a custom mountain, that mountain will be kept for display here. However, specifying custom mountains in a `reallybig.meta` file isn't supported.
