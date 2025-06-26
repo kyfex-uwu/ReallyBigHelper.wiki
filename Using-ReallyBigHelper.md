@@ -1,6 +1,6 @@
 ## Specifications
 
-To have your map use a custom chapter page, start by creating a file `mapname.reallybig.meta` in the same directory as your map called `mapname`. This file will be a yaml file, containing a structure with a bunch of things I'll call "nodes" (It makes things easier to explain later.) These nodes represent the tabs on the checkpoint select screen, and they can have the following properties:
+To have your map use a custom chapter page, start by creating a file `mapname.reallybig.meta.yaml` in the same directory as your map called `mapname`. This file will be a yaml file, containing a structure with a bunch of things I'll call "nodes" (It makes things easier to explain later.) These nodes represent the tabs on the checkpoint select screen, and they can have the following properties:
 
 - `id: number` EX: `id: 1` or `id: 4`  
 The `id` property tells Celeste which checkpoint to load into when it's selected, starting with the starting checkpoint being `id: 0`. Do not include this if it has `Chapters` (see below)
