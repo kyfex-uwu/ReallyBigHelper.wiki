@@ -1,6 +1,6 @@
 If you want to use Multiheart Helper in your map along with this helper, you can display any heart on a node.
 
-To do this, there are 2 extra fields on a node you should specify: 
+To do this, your node needs to have `display: info` and you should specify these 2 extra fields:
 - `MHH_HeartID: string`
 - `MHH_HeartXMLPath: string`
 
