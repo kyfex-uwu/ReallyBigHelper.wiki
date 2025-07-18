@@ -7,7 +7,7 @@ The `id` property tells Celeste which checkpoint to load into when it's selected
 - `text: string` EX: `text: checkpointName` or `text: myStringIdentifier`  
 The `text` property serves as the translation key in a couple places. Keep this in mind when you see `text` mentioned down below. If you want this node to have a proper translation (instead of {ReallyBigHelper_something_something}) or a checkpoint preview photo, you want this.
 - `icon: string` EX: `icon: startpoint` or `icon: YourName/YourMap/customIcon`  
-The `icon` property specifies the specific icon to show on this node's tab. There's a list of built in ones you can use: "checkpoint", "checkpoints", "circle", "heart", "berry", and "empty". If you want to add your own icon, place a file in `Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons`.
+The `icon` property specifies the specific icon to show on this node's tab, and there's a list of built-in ones you can use at the bottom of this page. If you want to add your own icon, place a file in `Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons`.
 - `tab: string` EX: `tab: chevron` or `icon: YourName/YourMap/customTab`  
 The `tab` property specifies the specific texture to show for this node's tab. There's a list of built in ones you can use: "chevron", "diamond", "flat", and "round". If you want to add your own icon, place a file in `Graphics/Atlases/Gui/areaselect/ReallyBigHelper/tabs`.
 - `iconColor: hexColor` EX: `iconColor: ff0000` or `iconColor: 5AE6A4`  
