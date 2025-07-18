@@ -20,6 +20,8 @@ The `displayType` property tells Celeste what to render when this node's tab is 
 The `Mountain` property should be a `Mountain` object just like in a map's yaml file. [You can see the reference for that here.](https://github.com/EverestAPI/Resources/wiki/Overworld-Customisation) Note that the `Idle` property will not be used, and instead when the node's tab is selected, the Mountain's Select position will be used. (also i think there's some funkiness with the Cursor property rn)
 - `Chapters: nodeList`  
 The `Chapters` property should be a list of nodes. If the `Chapters` property is specified and has more than 1 child, selecting this node's tab will, instead of taking the player into the level, change the menu to show all of the specified child nodes. It will act like a folder of tabs. If you have `Chapters` specified, you should not have an `id` property.
+- `Themes: themesSpecification`
+See [below](.#Themes) for what themes are and how to describe them.
 
 All of the properties are optional, except `id` and `Chapters`. (you need one or the other)
 
@@ -78,6 +80,23 @@ ReallyBigHelper_MyName_MyMap_epilogue=Epilogue
 ```
 For this example map, there would also be preview images "startingChapter.png" and "checkpointGroup.png" inside `Graphics/Atlases/Checkpoints/ReallyBigHelper/MyName/MyMap`.
 
+## Themes
+Themes can make styling your chapter tabs easy, if you're using the same type of tab frequently. Themes can make it so if you specify a certain `icon` for your tab, a corresponding `iconColor`, `tabColor`, and `tab` shape can be filled in automatically.
+
+To define a theme, simply add a `Themes` property and populate it as follows. For every icon that you want to have a specific styling, add it as a property name. Then, under that property, add any `iconColor`, `tabColor`, and `tab` you'd like.
+
+Example:
+```yaml
+Themes:
+    checkpoint:
+        tabColor: 00ffff
+        tab: round
+    checkpoints:
+        iconColor: 000033
+        tabColor: 444477
+```
+Note that in the previous example, any tabs with the `checkpoint` icon will have their icon color set to a lighter version of the `tabColor` specified in the theme, unless a `tabColor` is specified in the tab's data directly.
+
 ## Additional notes
 - Checkpoint title translations will have the form `ReallyBigHelper_YourName_YourMap_{text} = something` where `{text}` is your node's `text` property.
 - If `displayType` is not specified, it defaults to "none".
@@ -95,8 +114,9 @@ will show the berries from the starting checkpoint, the third checkpoint, and th
   - If it has any children in its `Chapters` property, the icon will be "checkpoints".
   - If it has `id: 0`, the icon will be "startpoint".
   - Otherwise, the icon will be "checkpoint".
-- If `tab` is not specified, it will default to "chevron", the vanilla value.
+- If `tab` is not specified (either in the tab data or the theme if there is one), it will default to "chevron", the vanilla value.
 - If `iconColor` and/or `tabColor` are not specified, they will figure themselves out according to the following rules:
+  - If the icon matches an icon in your themes, set the iconColor and/or the tabColor to the specified color.
   - If `iconColor` is specified but `tabColor` isn't, set `tabColor` to a lighter shade of `iconColor`
   - If `tabColor` is specified but `iconColor` isn't, set `iconColor` to a darker shade of `tabColor`
   - If neither `iconColor` or `tabColor` are specified, they will default to these colors based on the given `icon`:  
@@ -109,6 +129,6 @@ will show the berries from the starting checkpoint, the third checkpoint, and th
 |circle|2A5312|72975C|![](https://singlecolorimage.com/get/2A5312/16x16)![](https://singlecolorimage.com/get/72975C/16x16)|
 |heart|8F226D|E483B4|![](https://singlecolorimage.com/get/8F226D/16x16)![](https://singlecolorimage.com/get/E483B4/16x16)|
 |berry|5C151A|DA6178|![](https://singlecolorimage.com/get/5C151A/16x16)![](https://singlecolorimage.com/get/DA6178/16x16)|
-|{other}|FFFFFF|3C6180|![](https://singlecolorimage.com/get/FFFFFF/16x16)![](https://singlecolorimage.com/get/3C6180/16x16)|
+|{other}|FFFFFF|FFFFFF|![](https://singlecolorimage.com/get/FFFFFF/16x16)![](https://singlecolorimage.com/get/FFFFFF/16x16)|
 - If the current node does not have a `Mountain` given but any of its ancestors do, it will use that `Mountain`. 
 - If the map's yaml file specifies a custom mountain, that mountain will be kept for display here. However, specifying custom mountains in a `reallybig.meta` file isn't supported.
