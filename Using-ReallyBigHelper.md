@@ -123,12 +123,19 @@ will show the berries from the starting checkpoint, the third checkpoint, and th
 
 |icon|iconColor|tabColor|preview|
 |-|-|-|-|
-|checkpoint|172B48|3C6180|![](https://singlecolorimage.com/get/172B48/16x16)![](https://singlecolorimage.com/get/3C6180/16x16)|
-|startpoint|432007|EABE26|![](https://singlecolorimage.com/get/432007/16x16)![](https://singlecolorimage.com/get/EABE26/16x16)|
-|checkpoints|311748|6F3C80|![](https://singlecolorimage.com/get/311748/16x16)![](https://singlecolorimage.com/get/6F3C80/16x16)|
-|circle|2A5312|72975C|![](https://singlecolorimage.com/get/2A5312/16x16)![](https://singlecolorimage.com/get/72975C/16x16)|
-|heart|8F226D|E483B4|![](https://singlecolorimage.com/get/8F226D/16x16)![](https://singlecolorimage.com/get/E483B4/16x16)|
-|berry|5C151A|DA6178|![](https://singlecolorimage.com/get/5C151A/16x16)![](https://singlecolorimage.com/get/DA6178/16x16)|
+|checkpoint|172B48|3C6180|<img width=70 src="https://raw.githubusercontent.com/kyfex-uwu/ReallyBigHelper/refs/heads/main/Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons/checkpoint.png">![](https://singlecolorimage.com/get/172B48/16x16)![](https://singlecolorimage.com/get/3C6180/16x16)|
+|startpoint|432007|EABE26|<img width=70 src="https://raw.githubusercontent.com/kyfex-uwu/ReallyBigHelper/refs/heads/main/Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons/startpoint.png">![](https://singlecolorimage.com/get/432007/16x16)![](https://singlecolorimage.com/get/EABE26/16x16)|
+|checkpoints|311748|6F3C80|<img width=70 src="https://raw.githubusercontent.com/kyfex-uwu/ReallyBigHelper/refs/heads/main/Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons/checkpoints.png">![](https://singlecolorimage.com/get/311748/16x16)![](https://singlecolorimage.com/get/6F3C80/16x16)|
+|circle|2A5312|72975C|<img width=70 src="https://raw.githubusercontent.com/kyfex-uwu/ReallyBigHelper/refs/heads/main/Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons/circle.png">![](https://singlecolorimage.com/get/2A5312/16x16)![](https://singlecolorimage.com/get/72975C/16x16)|
+|heart|8F226D|E483B4|<img width=70 src="https://raw.githubusercontent.com/kyfex-uwu/ReallyBigHelper/refs/heads/main/Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons/heart.png">![](https://singlecolorimage.com/get/8F226D/16x16)![](https://singlecolorimage.com/get/E483B4/16x16)|
+|berry|5C151A|DA6178|<img width=70 src="https://raw.githubusercontent.com/kyfex-uwu/ReallyBigHelper/refs/heads/main/Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons/berry.png">![](https://singlecolorimage.com/get/5C151A/16x16)![](https://singlecolorimage.com/get/DA6178/16x16)|
 |{other}|FFFFFF|FFFFFF|![](https://singlecolorimage.com/get/FFFFFF/16x16)![](https://singlecolorimage.com/get/FFFFFF/16x16)|
+
+coming soon:
+|icon|iconColor|tabColor|preview|
+|-|-|-|-|
+|easy|273d5c|668dad|<img width=70 src="https://raw.githubusercontent.com/kyfex-uwu/ReallyBigHelper/refs/heads/main/Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons/easy.png">![](https://singlecolorimage.com/get/273d5c/16x16)![](https://singlecolorimage.com/get/668dad/16x16)|
+|hard|161c4a|454c85|<img width=70 src="https://raw.githubusercontent.com/kyfex-uwu/ReallyBigHelper/refs/heads/main/Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons/hard.png">![](https://singlecolorimage.com/get/161c4a/16x16)![](https://singlecolorimage.com/get/454c85/16x16)|
+
 - If the current node does not have a `Mountain` given but any of its ancestors do, it will use that `Mountain`. 
 - If the map's yaml file specifies a custom mountain, that mountain will be kept for display here. However, specifying custom mountains in a `reallybig.meta` file isn't supported.
