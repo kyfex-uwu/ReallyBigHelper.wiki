@@ -110,6 +110,13 @@ Chapters:
     - id: 0
 ```
 will show the berries from the starting checkpoint, the third checkpoint, and the starting checkpoint again.
+- If you need a larger skybox, you can change the size of the skybox by adding a `ReallyBigHelper_SkyboxScale` property to the `Mountain` field in `yourmap.meta.yaml` (NOT the reallybig one)  
+```yaml
+...
+Mountain:
+  ...
+  ReallyBigHelper_SkyboxScale: 2.5
+```
 - If `icon` is not specified, it will figure itself out according to the following rules:
   - If it has any children in its `Chapters` property, the icon will be "checkpoints".
   - If it has `id: 0`, the icon will be "startpoint".
