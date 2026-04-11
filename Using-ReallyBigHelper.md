@@ -6,16 +6,16 @@ To have your map use a custom chapter page, start by creating a file `mapname.re
 The `id` property tells Celeste which checkpoint to load into when it's selected, starting with the starting checkpoint being `id: 0`. Do not include this if it has `Chapters` (see below)
 - `text: string` EX: `text: checkpointName` or `text: myStringIdentifier`  
 The `text` property serves as the translation key in a couple places. Keep this in mind when you see `text` mentioned down below. If you want this node to have a proper translation (instead of {ReallyBigHelper_something_something}) or a checkpoint preview photo, you want this.
-- `icon: string` EX: `icon: startpoint` or `icon: YourName/YourMap/customIcon`  
+- `icon: string` EX: `icon: startpoint` or `icon: YourName/YourMod/YourMap/customIcon`  
 The `icon` property specifies the specific icon to show on this node's tab, and there's a list of built-in ones you can use at the bottom of this page. If you want to add your own icon, place a file in `Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons`.
-- `tab: string` EX: `tab: chevron` or `icon: YourName/YourMap/customTab`  
+- `tab: string` EX: `tab: chevron` or `icon: YourName/YourMod/YourMap/customTab`  
 The `tab` property specifies the specific texture to show for this node's tab. There's a list of built in ones you can use: "chevron", "diamond", "flat", and "round". If you want to add your own icon, place a file in `Graphics/Atlases/Gui/areaselect/ReallyBigHelper/tabs`.
 - `iconColor: hexColor` EX: `iconColor: ff0000` or `iconColor: 5AE6A4`  
 The `iconColor` property specifies the color of this node's tab. Make sure your value is a color in hex code, without a leading "#" or "0x" or anything else. If you're using a custom tab that is already colored, you probably want to set this to `ffffff` to make sure it isn't tinted.
 - `tabColor: hexColor` EX: `tabColor: ff8888` or `tabColor: BDF2D9`  
 The `iconColor` property specifies the color of this node's icon. Make sure your value is a color in hex code, without a leading "#" or "0x" or anything else. If you're using a custom icon that is already colored, you probably want to set this to `ffffff` to make sure it isn't tinted.
 - `displayType: option` EX: `displayType: info` or `displayType: preview`  
-The `displayType` property tells Celeste what to render when this node's tab is selected. There are 3 options: "info", "preview", and "none". If "info" is given, Celeste will show the berries collected in that chapter (or group of chapters if Chapters is specified on this node) and the heart icon, if the heart was collected. If "preview" is given, Celeste will show a checkpoint preview photo. This photo should be located at `Graphics/Atlases/Checkpoints/ReallyBigHelper/YourName/YourMod/{text}.png`, where `{text}` should be the `text` property of this node. If "none" is selected, nothing will be shown.
+The `displayType` property tells Celeste what to render when this node's tab is selected. There are 3 options: "info", "preview", and "none". If "info" is given, Celeste will show the berries collected in that chapter (or group of chapters if Chapters is specified on this node) and the heart icon, if the heart was collected. If "preview" is given, Celeste will show a checkpoint preview photo. This photo should be located at `Graphics/Atlases/Checkpoints/ReallyBigHelper/YourName/YourMod/YourMapName/{text}.png`, where `{text}` should be the `text` property of this node. If "none" is selected, nothing will be shown.
 - `Mountain: mountainData`  
 The `Mountain` property should be a `Mountain` object just like in a map's yaml file. [You can see the reference for that here.](https://github.com/EverestAPI/Resources/wiki/Overworld-Customisation) Note that the `Idle` property will not be used, and instead when the node's tab is selected, the Mountain's Select position will be used. (also i think there's some funkiness with the Cursor property rn)
 - `Chapters: nodeList`  
@@ -98,7 +98,7 @@ Themes:
 Note that in the previous example, any tabs with the `checkpoint` icon will have their icon color set to a lighter version of the `tabColor` specified in the theme, unless a `tabColor` is specified in the tab's data directly.
 
 ## Additional notes
-- Checkpoint title translations will have the form `ReallyBigHelper_YourName_YourMap_{text} = something` where `{text}` is your node's `text` property.
+- Checkpoint title translations will have the form `ReallyBigHelper_YourName_YourMod_YourMap_{text} = something` where `{text}` is your node's `text` property.
 - If `displayType` is not specified, it defaults to "none".
 - When calculating the berries to show, (either as a berry count on the "info" display type or as a list of berries on the "preview" display type) Celeste will find all the subnodes recursively that take the user to a specific checkpoint (if their `id` is set to a valid checkpoint index) and use those berries in order. For example:  
 ```yaml
