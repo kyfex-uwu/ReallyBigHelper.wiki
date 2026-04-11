@@ -15,7 +15,7 @@ The `iconColor` property specifies the color of this node's tab. Make sure your 
 - `tabColor: hexColor` EX: `tabColor: ff8888` or `tabColor: BDF2D9`  
 The `iconColor` property specifies the color of this node's icon. Make sure your value is a color in hex code, without a leading "#" or "0x" or anything else. If you're using a custom icon that is already colored, you probably want to set this to `ffffff` to make sure it isn't tinted.
 - `displayType: option` EX: `displayType: info` or `displayType: preview`  
-The `displayType` property tells Celeste what to render when this node's tab is selected. There are 3 options: "info", "preview", and "none". If "info" is given, Celeste will show the berries collected in that chapter (or group of chapters if Chapters is specified on this node) and the heart icon, if the heart was collected. If "preview" is given, Celeste will show a checkpoint preview photo. This photo should be located at `Graphics/Atlases/Checkpoints/ReallyBigHelper/YourName/YourMod/YourMapName/{text}.png`, where `{text}` should be the `text` property of this node. If "none" is selected, nothing will be shown.
+The `displayType` property tells Celeste what to render when this node's tab is selected. There are 3 options: "info", "preview", and "none". If "info" is given, Celeste will show the berries collected in that chapter (or group of chapters if Chapters is specified on this node) and the heart icon, if the heart was collected. If "preview" is given, Celeste will show a checkpoint preview photo. This photo should be located at `Graphics/Atlases/Checkpoints/YourName/YourMod/YourMapName/{text}.png`, where `{text}` should be the `text` property of this node. If "none" is selected, nothing will be shown.
 - `Mountain: mountainData`  
 The `Mountain` property should be a `Mountain` object just like in a map's yaml file. [You can see the reference for that here.](https://github.com/EverestAPI/Resources/wiki/Overworld-Customisation) Note that the `Idle` property will not be used, and instead when the node's tab is selected, the Mountain's Select position will be used. (also i think there's some funkiness with the Cursor property rn)
 - `Chapters: nodeList`  
@@ -72,13 +72,13 @@ Chapters:
 ```
 Example dialog file:
 ```
-ReallyBigHelper_MyName_MyMap_startingChapter = START
-ReallyBigHelper_MyName_MyMap_flashback = Flashback
-ReallyBigHelper_MyName_MyMap_checkpointGroup = Present Day
-ReallyBigHelper_MyName_MyMap_lastChapter = Confrontation
-ReallyBigHelper_MyName_MyMap_epilogue=Epilogue
+ReallyBigHelper_MyName_MyMod_MyMap_startingChapter = START
+ReallyBigHelper_MyName_MyMod_MyMap_flashback = Flashback
+ReallyBigHelper_MyName_MyMod_MyMap_checkpointGroup = Present Day
+ReallyBigHelper_MyName_MyMod_MyMap_lastChapter = Confrontation
+ReallyBigHelper_MyName_MyMod_MyMap_epilogue=Epilogue
 ```
-For this example map, there would also be preview images "startingChapter.png" and "checkpointGroup.png" inside `Graphics/Atlases/Checkpoints/ReallyBigHelper/MyName/MyMap`.
+For this example map, there would also be preview images "startingChapter.png" and "checkpointGroup.png" inside `Graphics/Atlases/Checkpoints/MyName/MyMod/MyMap`.
 
 ## Themes
 Themes can make styling your chapter tabs easy, if you're using the same type of tab frequently. Themes can make it so if you specify a certain `icon` for your tab, a corresponding `iconColor`, `tabColor`, and `tab` shape can be filled in automatically.
