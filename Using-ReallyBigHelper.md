@@ -16,6 +16,8 @@ The `iconColor` property specifies the color of this node's tab. Make sure your 
 The `iconColor` property specifies the color of this node's icon. Make sure your value is a color in hex code, without a leading "#" or "0x" or anything else. If you're using a custom icon that is already colored, you probably want to set this to `ffffff` to make sure it isn't tinted.
 - `displayType: option` EX: `displayType: info` or `displayType: preview`  
 The `displayType` property tells Celeste what to render when this node's tab is selected. There are 3 options: "info", "preview", and "none". If "info" is given, Celeste will show the berries collected in that chapter (or group of chapters if Chapters is specified on this node) and the heart icon, if the heart was collected. If "preview" is given, Celeste will show a checkpoint preview photo. This photo should be located at `Graphics/Atlases/Checkpoints/YourName/YourMod/YourMapName/{text}.png`, where `{text}` should be the `text` property of this node. If "none" is selected, nothing will be shown.
+- `flags: stringList` EX: `flags: flag1,flag2` or `flags: someFlag,anotherFlag,evenMoreFlags`  
+The `flags` property is a comma-separated list of flags to set when entering the level from this entry. Be careful *not* to include spaces between these flag names, unless you want spaces in your flags! (you most likely don't)
 - `Mountain: mountainData`  
 The `Mountain` property should be a `Mountain` object just like in a map's yaml file. [You can see the reference for that here.](https://github.com/EverestAPI/Resources/wiki/Overworld-Customisation) Note that the `Idle` property will not be used, and instead when the node's tab is selected, the Mountain's Select position will be used. (also i think there's some funkiness with the Cursor property rn)
 - `Chapters: nodeList`  
@@ -43,9 +45,11 @@ Chapters:
   - id: 1
     text: flashback
     displayType: info
+    flags: startingFromFlashback,secretObtainable
   - id: 0
     text: startingChapter
     icon: berry
+    flags: startingFromBeginning
     displayType: preview
   - text: checkpointGroup
     tab: diamond
@@ -76,7 +80,7 @@ ReallyBigHelper_MyName_MyMod_MyMap_startingChapter = START
 ReallyBigHelper_MyName_MyMod_MyMap_flashback = Flashback
 ReallyBigHelper_MyName_MyMod_MyMap_checkpointGroup = Present Day
 ReallyBigHelper_MyName_MyMod_MyMap_lastChapter = Confrontation
-ReallyBigHelper_MyName_MyMod_MyMap_epilogue=Epilogue
+ReallyBigHelper_MyName_MyMod_MyMap_epilogue = Epilogue
 ```
 For this example map, there would also be preview images "startingChapter.png" and "checkpointGroup.png" inside `Graphics/Atlases/Checkpoints/MyName/MyMod/MyMap`.
 
