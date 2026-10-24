@@ -19,7 +19,7 @@ The `displayType` property tells Celeste what to render when this node's tab is 
 - `flags: stringList` EX: `flags: flag1,flag2` or `flags: someFlag,anotherFlag,evenMoreFlags`  
 The `flags` property is a comma-separated list of flags to set when entering the level from this entry. Be careful *not* to include spaces between these flag names, unless you want spaces in your flags! (you most likely don't)
 - `Mountain: mountainData`  
-The `Mountain` property should be a `Mountain` object just like in a map's yaml file. [You can see the reference for that here.](https://github.com/EverestAPI/Resources/wiki/Overworld-Customisation) Note that the `Idle` property will not be used, and instead when the node's tab is selected, the Mountain's Select position will be used. (also i think there's some funkiness with the Cursor property rn)
+The `Mountain` property should be a `Mountain` object just like in a map's yaml file. [You can see the reference for that here.](https://github.com/EverestAPI/Resources/wiki/Overworld-Customisation) Note that the `Idle` property will not be used, and instead when the node's tab is selected, the Mountain's Select position will be used.
 - `Chapters: nodeList`  
 The `Chapters` property should be a list of nodes. If the `Chapters` property is specified and has more than 1 child, selecting this node's tab will, instead of taking the player into the level, change the menu to show all of the specified child nodes. It will act like a folder of tabs. If you have `Chapters` specified, you should not have an `id` property.
 - `Themes: themesSpecification`
