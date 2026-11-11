@@ -24,6 +24,8 @@ The `Mountain` property should be a `Mountain` object just like in a map's yaml 
 The `Chapters` property should be a list of nodes. If the `Chapters` property is specified and has more than 1 child, selecting this node's tab will, instead of taking the player into the level, change the menu to show all of the specified child nodes. It will act like a folder of tabs. If you have `Chapters` specified, you should not have an `id` property.
 - `Themes: themesSpecification`
 See [below](.#Themes) for what themes are and how to describe them.
+- `EndScreens: endscreens`
+The `EndScreens` property should be some named entries, each describing an end screen described [here.](https://github.com/EverestAPI/Resources/wiki/Chapter-Complete-Screen)
 
 All of the properties are optional, except `id` and `Chapters`. (you need one or the other)
 
@@ -100,6 +102,33 @@ Themes:
         tabColor: 444477
 ```
 Note that in the previous example, any tabs with the `checkpoint` icon will have their icon color set to a lighter version of the `tabColor` specified in the theme, unless a `tabColor` is specified in the tab's data directly.
+
+## End Screens
+When working with end screens, your `EndScreens` property should look as follows (see https://github.com/EverestAPI/Resources/wiki/Chapter-Complete-Screen for all the ways to customize an end screen)
+```yaml
+EndScreens:
+    customScreen:
+        CompleteScreen:
+            Atlas: "Endscreens/yourname/campaignname"
+            MusicBySide:
+              - event:/music/menu/complete_area # A-side
+              - event:/music/menu/complete_bside # B-side
+              - event:/music/menu/complete_bside # C-side
+            Title:
+                ASide: "AREACOMPLETE_NORMAL" # A-side complete ("Chapter Complete")
+                BSide: "AREACOMPLETE_BSIDE" # B-side complete ("B-Side Complete")
+                CSide: "AREACOMPLETE_CSIDE" # C-side complete ("C-Side Complete")
+                FullClear: "AREACOMPLETE_NORMAL_FULLCLEAR" # A-side full clear ("Chapter Clear")
+            Layers:
+              - Type: "layer"
+                Images: [ "00" ]
+              - Type: "layer"
+                Images: [ "01" ]
+                Speed: [ 100.0, 0.0 ]
+                Alpha: 0.8
+              - Type: "ui" # don't forget to add this line for your text to appear
+            ...
+```
 
 ## Additional notes
 - Checkpoint title translations will have the form `ReallyBigHelper_YourName_YourMod_YourMap_{text} = something` where `{text}` is your node's `text` property.
