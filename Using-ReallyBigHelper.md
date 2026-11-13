@@ -10,19 +10,31 @@ The `text` property serves as the translation key in a couple places. Keep this 
 The `icon` property specifies the specific icon to show on this node's tab, and there's a list of built-in ones you can use at the bottom of this page. If you want to add your own icon, place a file in `Graphics/Atlases/Gui/areaselect/ReallyBigHelper/icons`.
 - `tab: string` EX: `tab: chevron` or `icon: YourName/YourMod/YourMap/customTab`  
 The `tab` property specifies the specific texture to show for this node's tab. There's a list of built in ones you can use: "chevron", "diamond", "flat", and "round". If you want to add your own icon, place a file in `Graphics/Atlases/Gui/areaselect/ReallyBigHelper/tabs`.
-- `iconColor: hexColor` EX: `iconColor: ff0000` or `iconColor: 5AE6A4`  
+- `iconColor: hex color` EX: `iconColor: ff0000` or `iconColor: 5AE6A4`  
 The `iconColor` property specifies the color of this node's icon. Make sure your value is a color in hex code, without a leading "#" or "0x" or anything else. If you're using a custom tab that is already colored, you probably want to set this to `ffffff` to make sure it isn't tinted.
-- `tabColor: hexColor` EX: `tabColor: ff8888` or `tabColor: BDF2D9`  
+- `tabColor: hex color` EX: `tabColor: ff8888` or `tabColor: BDF2D9`  
 The `iconColor` property specifies the color of this node's tab. Make sure your value is a color in hex code, without a leading "#" or "0x" or anything else. If you're using a custom icon that is already colored, you probably want to set this to `ffffff` to make sure it isn't tinted. (Unless you're Frankie, in which case the `iconColor` and `tabColor` are swapped.)
 - `displayType: option` EX: `displayType: info` or `displayType: preview`  
 The `displayType` property tells Celeste what to render when this node's tab is selected. There are 3 options: "info", "preview", and "none". If "info" is given, Celeste will show the berries collected in that chapter (or group of chapters if Chapters is specified on this node) and the heart icon, if the heart was collected. If "preview" is given, Celeste will show a checkpoint preview photo. This photo should be located at `Graphics/Atlases/Checkpoints/YourName/YourMod/YourMapName/{text}.png`, where `{text}` should be the `text` property of this node. If "none" is selected, nothing will be shown.
-- `flags: stringList` EX: `flags: flag1,flag2` or `flags: someFlag,anotherFlag,evenMoreFlags`  
+- `flags: string list` EX: `flags: flag1,flag2` or `flags: someFlag,anotherFlag,evenMoreFlags`  
 The `flags` property is a comma-separated list of flags to set when entering the level from this entry. Be careful *not* to include spaces between these flag names, unless you want spaces in your flags! (you most likely don't)
-- `Mountain: mountainData`  
+- `SpecialBerries: berry data list`  
+The `SpecialBerries` property puts gold/silver/platinum/moonberries in the correct checkpoint, and makes sure they're counted in the correct checkpoint's strawberry count. Each entry in `SpecialBerries` should contain the chapter the berry is collected in (not the chapter it's picked up in!) and the type of berry it is: `gold`, `silver, `platinum`, or `moon`.  
+EX:  
+```yaml
+SpecialBerries:
+  - CollectedCheckpoint: 0
+    Type: gold
+  - CollectedCheckpoint: 0
+    Type: platinum
+  - CollectedCheckpoint: 4
+    Type: silver
+```
+- `Mountain: mountain data`  
 The `Mountain` property should be a `Mountain` object just like in a map's yaml file. [You can see the reference for that here.](https://github.com/EverestAPI/Resources/wiki/Overworld-Customisation) Note that the `Idle` property will not be used, and instead when the node's tab is selected, the Mountain's Select position will be used.
-- `Chapters: nodeList`  
+- `Chapters: chapter data list`  
 The `Chapters` property should be a list of nodes. If the `Chapters` property is specified and has more than 1 child, selecting this node's tab will, instead of taking the player into the level, change the menu to show all of the specified child nodes. It will act like a folder of tabs. If you have `Chapters` specified, you should not have an `id` property.
-- `Themes: themesSpecification`
+- `Themes: theme specifications`
 See [below](.#Themes) for what themes are and how to describe them.
 - `EndScreens: endscreens`
 The `EndScreens` property should be some named entries, each describing an end screen described [here.](https://github.com/EverestAPI/Resources/wiki/Chapter-Complete-Screen)
