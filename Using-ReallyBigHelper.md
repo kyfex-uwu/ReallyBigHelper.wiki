@@ -25,7 +25,7 @@ Chapters:
 ```
 <sup>What your `reallybig.meta.yaml` might look like.</sup>
 
-To see how to define or use the Theme, the EndScreens, or a Mountain, visit their pages. wip
+To see how to define or use the `Theme`, the `EndScreens`, or a `Mountain`, visit their pages. wip
 
 The `Checkpoints` object should be a list of checkpoints, and a checkpoint has a bunch of different properties. If you want to dive in, here's how the average `Checkpoints` might look:
 
