@@ -74,6 +74,7 @@ SpecialBerries:
 ```
 <sup>An example `SpecialBerries`</sup>
 - `DeathIcon`: the path to the icon to display instead of the regular death icon (starting from the `yourmod/Graphics/Atlases/Gui/collectables/ReallyBigHelper` folder). Your default icon options can be found here.
+- `StrawberryIcon`: the path to the icon to display instead of the regular strawberry icon (starting from the `yourmod/Graphics/Atlases/Gui/collectables/ReallyBigHelper` folder). To display the gold berry, use "/gold".
 - `Mountain`: the mountain state to transition to when hovering over this checkpoint. See the Mountain page for more info.
 - `ShowChapterWhen`: wip kinda. will be overhauled
 - `HeartTexture`: the entry in `SpritesGui.xml` to show instead of the crystal heart, when this checkpoint should show a crystal heart. **/!\\ Note** that the sprite must have the `spin` animation, otherwise the game will crash i think.
